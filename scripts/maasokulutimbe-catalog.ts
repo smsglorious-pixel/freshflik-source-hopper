@@ -3,7 +3,7 @@ import type { LugandaMovie } from '../src/lib/freshflix/luganda-movies';
 
 export type SuppliedMovie = {
   title: string; year?: number | null; vj?: string | null; translation?: string;
-  href?: string | null; verifiedHref?: string | null; videoLinks?: string[]; embedLinks?: string[];
+  href?: string | null; verifiedHref?: string | null; videoLinks?: (string | { url: string })[]; embedLinks?: string[];
   thumbnail?: string | null; genres?: string[]; overview?: string | null;
 };
 export type SourceCheck = { url: string; reachable: boolean };
@@ -21,7 +21,7 @@ export function cleanImportedTitle(title: string) {
 }
 export function suppliedMovieSources(movie: SuppliedMovie): string[] {
   const urls: string[] = [];
-  for (const value of [movie.href, movie.verifiedHref, ...(movie.videoLinks ?? []), ...(movie.embedLinks ?? [])]) {
+  for (const value of [movie.href, movie.verifiedHref, ...(movie.videoLinks ?? []).map(link => typeof link === 'string' ? link : link.url), ...(movie.embedLinks ?? [])]) {
     if (!value) continue;
     try {
       const url = new URL(value);
@@ -36,7 +36,7 @@ export function suppliedMovieSources(movie: SuppliedMovie): string[] {
   }
   return [...new Set(urls)];
 }
-export function buildImportedCatalog(input: SuppliedMovie[], existing: { translated: LugandaMovie[]; original: LugandaMovie[] }, checks: SourceCheck[], formats: FormatCheck[]) {
+export function buildImportedCatalog(input: SuppliedMovie[], existing: { translated: LugandaMovie[]; original: LugandaMovie[] }, checks: SourceCheck[], formats: FormatCheck[], options: { skipChecks?: boolean } = {}) {
   // URL spelling in the source may contain spaces; compare canonical addresses.
   const canonical = (url: string) => new URL(url).href;
   const reachable = new Set(checks.filter(check => check.reachable).map(check => canonical(check.url)));
@@ -45,7 +45,9 @@ export function buildImportedCatalog(input: SuppliedMovie[], existing: { transla
   const translated: LugandaMovie[] = [], original: LugandaMovie[] = [];
   let rejectedSources = 0, duplicateSources = 0;
   for (const movie of input) {
-    const clean = cleanImportedTitle(movie.title);
+    const sources = suppliedMovieSources(movie);
+    // Some supplied posts have only a promotional title; retain their filename identity.
+    const clean = cleanImportedTitle(movie.title) || (sources[0] ? decodeURIComponent(new URL(sources[0]).pathname.split('/').pop() ?? '').replace(/\.[^.]+$/, '').replace(/_/g, ' ').trim() : '');
     if (!clean) continue;
     // Ambiguous source posts with a named VJ are translations; without a VJ do not invent one.
     const isTranslated = movie.translation === 'translated' || Boolean(movie.vj);
@@ -54,8 +56,8 @@ export function buildImportedCatalog(input: SuppliedMovie[], existing: { transla
     const years = new Set(matching.map(entry => entry.year));
     const year = movie.year && movie.year > 0 ? movie.year : years.size === 1 ? matching[0]?.year ?? 0 : 0;
     const identity = matching.find(entry => entry.year === year);
-    for (const href of suppliedMovieSources(movie)) {
-      if (!reachable.has(href) || decodeFailures.has(href)) { rejectedSources++; continue; }
+    for (const href of sources) {
+      if (!options.skipChecks && (!reachable.has(href) || decodeFailures.has(href))) { rejectedSources++; continue; }
       if (seen.has(href)) { duplicateSources++; continue; }
       seen.add(href);
       const genres = movie.genres ?? [];

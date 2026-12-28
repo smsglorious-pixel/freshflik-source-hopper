@@ -10,7 +10,9 @@ import counts from '@/data/entertainment-counts.json';
 describe('Imported FreshFlix movies', () => {
   it('keeps only allowed hosts and unique movie file addresses', () => {
     const movies = [...imported.translated, ...imported.original];
-    expect(movies.length).toBeGreaterThan(1200);
+    expect(movies).toHaveLength(1396);
+    expect(movies.filter(movie => new URL(movie.href).hostname === 'usc1.contabostorage.com')).toHaveLength(1269);
+    expect(movies.filter(movie => new URL(movie.href).hostname === 'www.youtube.com')).toHaveLength(127);
     expect(new Set(movies.map(movie => movie.href)).size).toBe(movies.length);
     expect(movies.every(movie => ['usc1.contabostorage.com', 'www.youtube.com'].includes(new URL(movie.href).hostname))).toBe(true);
   });

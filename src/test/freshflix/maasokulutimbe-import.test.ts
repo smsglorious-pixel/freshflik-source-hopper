@@ -5,6 +5,18 @@ const yt = 'https://www.youtube.com/watch?v=N502hwrSqPs';
 const movie: SuppliedMovie = { title: 'Example Full Translated Movie', vj: 'VJ Junior', translation: 'translated', href: url, genres: ['Action'] };
 const existing = { translated: [], original: [] };
 describe('Maasokulutimbe import rules', () => {
+  it('imports all resolved allowed sources without availability or codec filtering when requested', () => {
+    const result = buildImportedCatalog([movie, { title: 'Original', embedLinks: [yt] }], existing,
+      [{ url, reachable: false }], [{ url, plays: false, code: 3 }], { skipChecks: true });
+    expect(result.translated[0]?.href).toBe(url);
+    expect(result.original[0]?.href).toBe(yt);
+    expect(result.rejectedSources).toBe(0);
+  });
+  it('accepts resolved object links and retains files whose post title is only promotional', () => {
+    const href = 'https://usc1.contabostorage.com/bucket/2067_SOUL.mp4';
+    const result = buildImportedCatalog([{ title: 'Full Translated Movie', translation: 'translated', videoLinks: [{ url: href }] }], existing, [], [], { skipChecks: true });
+    expect(result.translated[0]).toMatchObject({ title: '2067 SOUL', href });
+  });
   it('removes promotional title tails and trailing translator separators without creating duplicate identities', () => {
     expect(cleanImportedTitle('Greenland 2 Migration HD Full English Movie Watch FREE')).toBe('Greenland 2 Migration');
     const result = buildImportedCatalog([{ ...movie, vj: 'VJ Emmy –' }], existing, [{ url, reachable: true }], []);

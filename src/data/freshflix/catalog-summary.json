@@ -1,9 +1,9 @@
 {
-  "translatedTotal": 5288,
+  "translatedTotal": 5299,
   "vjs": [
     {
       "name": "VJ Junior",
-      "count": 1913
+      "count": 1915
     },
     {
       "name": "VJ Emmy",
@@ -31,7 +31,7 @@
     },
     {
       "name": "VJ Soul",
-      "count": 86
+      "count": 87
     },
     {
       "name": "VJ Uncle T",
@@ -55,7 +55,7 @@
     },
     {
       "name": "VJ Lance",
-      "count": 26
+      "count": 27
     },
     {
       "name": "VJ Martin K",
@@ -156,6 +156,10 @@
     {
       "name": "VJ Neil",
       "count": 2
+    },
+    {
+      "name": "VJ Arafa",
+      "count": 1
     },
     {
       "name": "VJ Baros",

@@ -194,6 +194,8 @@
 
 # Verified FreshFlix movie import
 
+- [x] Added every remaining resolved Contabo and YouTube source without provider checks, preserving the earlier 1,344 imports; catalog now has 1,396 sources (1,269 Contabo, 127 YouTube) and 5,643 unique cards. Refreshed summaries and verified import, search/detail identity and playback-source tests.
+
 - [x] Audited every supplied Contabo and YouTube source; imported 1,344 source versions (1,249 Contabo, 95 public YouTube), excluding six decoding failures and unavailable YouTube IDs; existing catalogs retained.
 - [x] Integrated shared YouTube/file playback, preferred Contabo sources and correct-extension downloads; browser search/detail checks confirm MP4, MKV, M4V and WebM starts and YouTube provider/fallback links.
 - [x] Regenerated summaries (5,603 movie cards); all 106 targeted catalog/player tests pass and latest build is OK.
