@@ -1,9 +1,9 @@
 import MiniSearch from "minisearch";
-import rawMovies from "@/data/freshflix/luganda-movies.json";
 import {
   baseVjName,
   cleanLugandaTitle,
   listNonTranslatedMovies,
+  listTranslatedMovies,
   localMovieId,
   type LugandaMovie,
 } from "./luganda-movies";
@@ -13,7 +13,7 @@ import { getLugandaCardInfo, vjSlug } from "./luganda-movies";
 import { metadataImage } from "./catalog-metadata";
 import { createSearchRanker } from "../search-ranking";
 
-const movies = rawMovies as LugandaMovie[];
+const movies = listTranslatedMovies();
 
 type IndexedMovie = {
   id: number;

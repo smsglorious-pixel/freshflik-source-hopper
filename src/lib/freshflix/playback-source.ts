@@ -17,6 +17,15 @@ export function movieFileExtension(src: string): string {
   catch { return "mp4"; }
 }
 
+/** Prefer imported working hosts while preserving every existing alternate version. */
+export function preferredMovieStreams<T extends { href: string }>(streams: readonly T[]): T[] {
+  const priority = (href: string) => {
+    try { if (new URL(href).hostname === "usc1.contabostorage.com") return 0; } catch { /* Older provider entry. */ }
+    return youtubeMovieUrl(href) ? 1 : 2;
+  };
+  return [...streams].sort((a, b) => priority(a.href) - priority(b.href));
+}
+
 export function movieSource(src: string, youtube = false) {
   const youtubeUrl = youtubeMovieUrl(src);
   if (youtubeUrl || youtube) return youtubeUrl ?? src;

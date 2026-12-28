@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { movieSource, movieFileExtension, youtubeMovieUrl } from '@/lib/freshflix/playback-source';
+import { movieSource, movieFileExtension, youtubeMovieUrl, preferredMovieStreams } from '@/lib/freshflix/playback-source';
 
 describe('Full-movie source selection', () => {
+  it('prefers Contabo then YouTube without removing old provider versions', () => {
+    const old = { href: 'https://example.com/movie.mp4' };
+    const youtube = { href: 'https://youtu.be/N502hwrSqPs' };
+    const contabo = { href: 'https://usc1.contabostorage.com/bucket/movie.mkv' };
+    expect(preferredMovieStreams([old, youtube, contabo])).toEqual([contabo, youtube, old]);
+  });
   it.each(['https://www.youtube.com/embed/N502hwrSqPs?rel=0', 'https://youtu.be/N502hwrSqPs', 'https://www.youtube.com/watch?v=N502hwrSqPs'])('uses the YouTube provider for %s', (url) => {
     expect(movieSource(url)).toBe('https://www.youtube.com/watch?v=N502hwrSqPs');
   });
