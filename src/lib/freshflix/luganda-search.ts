@@ -113,7 +113,7 @@ export function searchNonTranslatedCatalog(query: string, limit = 24): LugandaMo
 export function localSearchCard(entry: LugandaMovie): MediaCardData {
   return {
     id: localMovieId(entry), kind: "movie", title: cleanLugandaTitle(entry.title),
-    year: String(entry.year), poster: metadataImage(entry.poster, "w500") ?? entry.thumbnail ?? null,
+    year: entry.year > 0 ? String(entry.year) : "", poster: metadataImage(entry.poster, "w500") ?? entry.thumbnail ?? null,
     backdrop: metadataImage(entry.backdrop, "w1280"),
     rating: entry.rating ?? 0, overview: entry.overview ?? "",
     ...(entry.voteCount === undefined ? {} : { voteCount: entry.voteCount }),

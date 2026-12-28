@@ -191,3 +191,9 @@
 - [ ] Replace example cards/details with real catalog metadata, search, seller filtering and pagination.
 - [ ] Make Bookshop the entry point while preserving the free Library and bounded publishing paths.
 - [ ] Verify catalog integrity, search, navigation, phone/desktop appearance and build checks.
+
+# Verified FreshFlix movie import
+
+- [ ] Audit every supplied Contabo and YouTube source; import only reachable, correctly classified entries without deleting existing provider catalogs.
+- [ ] Integrate full-movie YouTube playback and honest file-format recovery, retaining selected-source downloads and static Pages compatibility.
+- [ ] Regenerate compact catalog totals; run catalog/player tests and real preview playback checks.

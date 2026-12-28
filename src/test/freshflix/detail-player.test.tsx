@@ -118,6 +118,19 @@ describe("Unavailable playback", () => {
 });
 
 describe("Luganda movie playback", () => {
+  it('offers the full YouTube movie directly when embedded playback fails', async () => {
+    render(<DetailPage d={detail({ streamsTranslated: false, streams: [{ vj: '', href: 'https://www.youtube.com/watch?v=N502hwrSqPs' }] })} rows={[]} />);
+    fireEvent.error(await screen.findByTitle('Sample Film'));
+    expect(screen.getByRole('alert')).toHaveTextContent('YouTube could not play this movie here');
+    expect(screen.getByRole('link', { name: 'Open movie on YouTube' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=N502hwrSqPs');
+    expect(screen.queryByRole('link', { name: 'Download Movie' })).not.toBeInTheDocument();
+  });
+  it('explains unsupported MKV playback without claiming the movie is missing', async () => {
+    render(<DetailPage d={detail({ streams: [{ vj: 'VJ Junior', href: 'https://example.com/movie.mkv' }] })} rows={[]} />);
+    fireEvent.error(await screen.findByTitle('Sample Film (VJ Junior)'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Your browser may not support');
+    expect(screen.getByRole('link', { name: 'Download Movie' })).toHaveAttribute('href', 'https://example.com/movie.mkv');
+  });
   it("can cancel and retry a slow movie without losing the selected stream", async () => {
     render(<DetailPage d={detail({ title: "Dr. Dolittle 2", year: "2001" })} rows={[]} />);
     const video = await screen.findByTitle("Dr. Dolittle 2 (VJ Emmy)");
