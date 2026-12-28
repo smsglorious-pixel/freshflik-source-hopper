@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { buildImportedCatalog, suppliedMovieSources, type SuppliedMovie } from '../../../scripts/maasokulutimbe-catalog';
+import { buildImportedCatalog, cleanImportedTitle, suppliedMovieSources, type SuppliedMovie } from '../../../scripts/maasokulutimbe-catalog';
 const url = 'https://usc1.contabostorage.com/bucket/film.mkv';
 const yt = 'https://www.youtube.com/watch?v=N502hwrSqPs';
 const movie: SuppliedMovie = { title: 'Example Full Translated Movie', vj: 'VJ Junior', translation: 'translated', href: url, genres: ['Action'] };
 const existing = { translated: [], original: [] };
 describe('Maasokulutimbe import rules', () => {
+  it('removes promotional title tails and trailing translator separators without creating duplicate identities', () => {
+    expect(cleanImportedTitle('Greenland 2 Migration HD Full English Movie Watch FREE')).toBe('Greenland 2 Migration');
+    const result = buildImportedCatalog([{ ...movie, vj: 'VJ Emmy –' }], existing, [{ url, reachable: true }], []);
+    expect(result.translated[0]?.vj).toBe('VJ Emmy');
+  });
   it('keeps only Contabo and YouTube, never unresolved/broken-host links', () => {
     expect(suppliedMovieSources({ title: 'Movie', href: 'https://see.maasokulutimbe.com/movie.mp4', videoLinks: [url, 'https://maasokulutimbe.b-cdn.net/film.mp4'], embedLinks: ['https://www.youtube.com/embed/N502hwrSqPs'] })).toEqual([url, yt]);
   });

@@ -12,5 +12,5 @@ writeFileSync('/tmp/freshflix-import/report.json', JSON.stringify({ translated: 
 console.log({ translated: result.translated.length, original: result.original.length, rejectedSources: result.rejectedSources, duplicateSources: result.duplicateSources });
 const { buildCatalogSummary } = await import('../src/lib/freshflix/luganda-movies');
 writeFileSync('src/data/freshflix/catalog-summary.json', JSON.stringify(buildCatalogSummary(), null, 2) + '\n');
-const { categories } = await import('../src/lib/freshflix/categories');
-writeFileSync('src/data/freshflix/category-slugs.json', JSON.stringify(categories.map(category => category.slug), null, 2) + '\n');
+const { getAllCategories } = await import('../src/lib/freshflix/categories');
+writeFileSync('src/data/freshflix/category-slugs.json', JSON.stringify(getAllCategories().map(category => category.slug), null, 2) + '\n');

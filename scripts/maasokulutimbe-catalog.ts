@@ -15,7 +15,8 @@ const genreIds: Record<string, number> = {
   'sci fi': 878, thriller: 53, war: 10752, western: 37,
 };
 export function cleanImportedTitle(title: string) {
-  return title.replace(/\b(?:full\s+)?(?:non[ -]?translated|translated)\s+movies?\b/ig, '')
+  return title.replace(/\s+(?:HD\s+)?full\s+(?:(?:non[ -]?translated|translated|English|Luganda)\s+)?movies?\b.*$/i, '')
+    .replace(/\b(?:full\s+)?(?:non[ -]?translated|translated)\s+movies?\b/ig, '')
     .replace(/\s+full\s+movie\s*$/i, '').replace(/\s+/g, ' ').trim();
 }
 export function suppliedMovieSources(movie: SuppliedMovie): string[] {
@@ -58,9 +59,9 @@ export function buildImportedCatalog(input: SuppliedMovie[], existing: { transla
       if (seen.has(href)) { duplicateSources++; continue; }
       seen.add(href);
       const genres = movie.genres ?? [];
-      const overview = movie.overview?.trim().replace(/^(?:download|watch online)\s*$/i, '') || identity?.overview;
+      const overview = movie.overview?.trim().replace(/^(?:download|watch online)\b\s*/i, '') || identity?.overview;
       const entry: LugandaMovie = {
-        title: identity?.title ?? clean, year, vj: isTranslated ? movie.vj?.trim() || 'Luganda Translated' : '', href,
+        title: identity?.title ?? clean, year, vj: isTranslated ? movie.vj?.trim().replace(/[\s–—-]+$/u, '') || 'Luganda Translated' : '', href,
         ...(movie.thumbnail ? { thumbnail: movie.thumbnail } : identity?.thumbnail ? { thumbnail: identity.thumbnail } : {}),
         ...(overview ? { overview } : {}),
         genres, genreIds: [...new Set(genres.flatMap(genre => {

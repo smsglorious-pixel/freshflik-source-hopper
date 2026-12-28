@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+vi.mock("@/data/freshflix/maasokulutimbe-movies.json", () => ({ default: { translated: [], original: [] } }));
 
 vi.mock("@/data/freshflix/luganda-movies.json", () => ({ default: [{
   title: "A Social Contract", year: 2024, vj: "VJ Junior", href: "https://mobifliks.info/downloadmp4.php?file=social.mp4",

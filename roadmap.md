@@ -194,7 +194,8 @@
 
 # Verified FreshFlix movie import
 
-- [ ] Audit every supplied Contabo and YouTube source; import only reachable, correctly classified entries without deleting existing provider catalogs.
-- [ ] Integrate full-movie YouTube playback and honest file-format recovery, retaining selected-source downloads and static Pages compatibility.
-- [ ] Regenerate compact catalog totals; run catalog/player tests and real preview playback checks.
-- [ ] Retain only Contabo and YouTube additions; verify actual format playback and save the completed import.
+- [x] Audited every supplied Contabo and YouTube source; imported 1,344 source versions (1,249 Contabo, 95 public YouTube), excluding six decoding failures and unavailable YouTube IDs; existing catalogs retained.
+- [x] Integrated shared YouTube/file playback, preferred Contabo sources and correct-extension downloads; browser search/detail checks confirm MP4, MKV, M4V and WebM starts and YouTube provider/fallback links.
+- [x] Regenerated summaries (5,603 movie cards); all 106 targeted catalog/player tests pass and latest build is OK.
+- [x] Saved Contabo/YouTube-only import and durable verification summary; 110 of 117 non-MP4 files started in Chromium.
+- [ ] Full-suite completion and production verification remain open; known educational Pages-export test predates this import, and actual YouTube playback/physical-device codec support are not confirmed. Continuing verification requires available credits.
