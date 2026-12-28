@@ -200,13 +200,16 @@
 - [x] Integrated shared YouTube/file playback, preferred Contabo sources and correct-extension downloads; browser search/detail checks confirm MP4, MKV, M4V and WebM starts and YouTube provider/fallback links.
 - [x] Regenerated summaries (5,603 movie cards); all 106 targeted catalog/player tests pass and latest build is OK.
 - [x] Saved Contabo/YouTube-only import and durable verification summary; 110 of 117 non-MP4 files started in Chromium.
-- [ ] Full-suite completion and production verification remain open; known educational Pages-export test predates this import, and actual YouTube playback/physical-device codec support are not confirmed. Continuing verification requires available credits.
+- [x] Full-suite completion: 1,192 tests pass and four are skipped; educational export coverage and retained archive fixtures pass. Embedded YouTube playback, physical-device codecs and production export remain unconfirmed as listed below.
 
 # Temporary FreshFlix provider outage
-- [ ] Hide the older catalog across browsing, search, movie/series details and summaries without deleting it; show the imported Maasokulutimbe collection only.
-- [ ] Verify visibility rules, imported movie navigation and catalog totals.
+- [x] Hide the older catalog across browsing, search, movie/series details and summaries without deleting it; show the imported Maasokulutimbe collection only, including saved-list filtering.
+- [x] Verify visibility rules, imported movie navigation and catalog totals: 1,396 sources across 1,325 movie cards; desktop/phone browsing and archived bookmarks pass.
 
 # FreshFlix validation
-- [ ] Investigate the 46 failures, retain archive tests and verify imported-only behavior across all catalog paths.
-- [ ] Fix any real visibility and publishing regressions; run the full suite.
-- [ ] Verify desktop/phone browsing, playback and fallback controls; save changes.
+- [x] Investigate the 46 failures, retain archive tests and verify imported-only behavior across all catalog paths; archive fixtures run separately from active visibility tests.
+- [x] Fix visibility and publishing regressions; full suite passes with 1,192 tests and four skipped. All 3,502 live sitemap paths have export entries.
+- [x] Verify desktop/phone browsing and direct download/YouTube fallback controls; MP4, MKV, M4V, WebM and MOV samples start in Chromium, and MP4 continues on phone viewport.
+
+- [ ] Confirm embedded YouTube playback and all movie codecs on physical devices (requires provider access and owner device checks); direct YouTube watch and download fallbacks are verified.
+- [ ] Verify a complete isolated GitHub Pages export and production playback (requires production publishing; bounded path tests pass).

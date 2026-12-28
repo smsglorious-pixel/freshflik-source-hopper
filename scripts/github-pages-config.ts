@@ -13,7 +13,7 @@ export function githubPagesPaths() {
     '/library', '/entertainment', ...bookshopPaths(),
     // Radio entry pages and counter destinations must also exist on static hosting.
     '/radio', '/radio/live', '/radio/discover', '/radio/artists', '/radio/search', '/radio/top-100', '/radio/top10',
-    '/radio/about', '/radio/privacy', '/radio/terms', '/radio/copyright',
+    '/radio/about', '/radio/disclaimer', '/radio/privacy', '/radio/terms', '/radio/copyright',
     '/radio/eddykenzo', '/radio/genres/kadongo-kamu',
     '/music', '/music/discover', '/music/artists', '/music/search', '/music/top-100', '/music/top10',
     '/music/eddykenzo', '/music/genres/kadongo-kamu',
