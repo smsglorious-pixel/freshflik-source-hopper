@@ -205,3 +205,8 @@
 # Temporary FreshFlix provider outage
 - [ ] Hide the older catalog across browsing, search, movie/series details and summaries without deleting it; show the imported Maasokulutimbe collection only.
 - [ ] Verify visibility rules, imported movie navigation and catalog totals.
+
+# FreshFlix validation
+- [ ] Investigate the 46 failures, retain archive tests and verify imported-only behavior across all catalog paths.
+- [ ] Fix any real visibility and publishing regressions; run the full suite.
+- [ ] Verify desktop/phone browsing, playback and fallback controls; save changes.

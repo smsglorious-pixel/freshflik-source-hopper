@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import archived from "@/data/freshflix/luganda-movies.json";
 import archivedOriginal from "@/data/freshflix/non-translated-movies.json";
 import imported from "@/data/freshflix/maasokulutimbe-movies.json";
-import { MAASOKULUTIMBE_ONLY, visibleMovieSources } from "@/lib/freshflix/catalog-visibility";
+import { isVisibleMovieCard, MAASOKULUTIMBE_ONLY, visibleMovieSources } from "@/lib/freshflix/catalog-visibility";
 import { findLocalMovie, findLugandaStreams, findNonTranslatedStreams, listNonTranslatedMovies, listTranslatedMovies, localMovieId, catalogKey } from "@/lib/freshflix/luganda-movies";
 import { getAllCategories } from "@/lib/freshflix/categories";
 import { listLugandaSeries } from "@/lib/freshflix/luganda-series";
-import { getHome, getHomeMore, searchMedia } from "@/lib/freshflix/movie-catalog";
+import { getCategoryPage, getDetail, getExplorePage, getHome, getHomeMore, getSeriesList, searchLocalCatalog, searchMedia } from "@/lib/freshflix/movie-catalog";
 import { searchLugandaCatalog } from "@/lib/freshflix/luganda-search";
 
 describe("Temporary Maasokulutimbe-only catalog", () => {
@@ -55,5 +55,50 @@ describe("Temporary Maasokulutimbe-only catalog", () => {
   it("can restore the archive with the same visibility switch", () => {
     expect(visibleMovieSources(["archive"], ["imported"])).toEqual(["imported"]);
     expect(visibleMovieSources(["archive"], ["imported"], false)).toEqual(["archive", "imported"]);
+  });
+
+  it("hides archived saved cards while retaining every active movie identity", () => {
+    expect(isVisibleMovieCard({ kind: "movie", id: 10808 })).toBe(false);
+    expect(isVisibleMovieCard({ kind: "tv", id: -123 })).toBe(false);
+    for (const movie of [...imported.translated, ...imported.original]) {
+      expect(isVisibleMovieCard({ kind: "movie", id: localMovieId(movie) })).toBe(true);
+    }
+  });
+
+  it("keeps every browsing path and movie detail inside the imported collection", async () => {
+    const sources = new Set([...imported.translated, ...imported.original].map(movie => movie.href));
+    const assertCard = async (card: { id: number; kind: "movie" | "tv" }) => {
+      expect(card.kind).toBe("movie");
+      const detail = await getDetail({ data: card });
+      expect(detail.streams?.length).toBeGreaterThan(0);
+      expect(detail.streams?.every(stream => sources.has(stream.href))).toBe(true);
+      expect(detail.similar).toEqual([]);
+    };
+    for (const category of getAllCategories()) {
+      const page = await getCategoryPage({ data: { slug: category.slug, page: 1 } });
+      expect(page).not.toBeNull();
+      for (const card of page?.items ?? []) await assertCard(card);
+    }
+    for (const row of [...(await getHome()).rows, ...(await getHomeMore()).rows]) {
+      for (const card of row.items) await assertCard(card);
+    }
+    const explore = await getExplorePage({ data: { page: 1 } });
+    expect(explore.items.length).toBeGreaterThan(0);
+    for (const card of explore.items) await assertCard(card);
+    const local = await searchLocalCatalog({ data: { q: "Basic Instincts" } });
+    const search = await searchMedia({ data: { q: "Basic Instincts" } });
+    expect(local.cards.length).toBeGreaterThan(0);
+    expect(search.length).toBeGreaterThan(0);
+    for (const card of [...local.cards, ...search]) await assertCard(card);
+    expect(await getSeriesList()).toEqual([]);
+  });
+
+  it("blocks remote movie and series bookmarks before making provider requests", async () => {
+    const fetcher = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Must not call remote provider"));
+    try {
+      await expect(getDetail({ data: { kind: "movie", id: 123 } })).rejects.toThrow("temporarily hidden");
+      await expect(getDetail({ data: { kind: "tv", id: -123 } })).rejects.toThrow("temporarily hidden");
+      expect(fetcher).not.toHaveBeenCalled();
+    } finally { fetcher.mockRestore(); }
   });
 });

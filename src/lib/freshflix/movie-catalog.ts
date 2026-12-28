@@ -403,6 +403,11 @@ function localDetail(id: number): MediaDetail {
 export const getLocalDetail = validated((d) => z.object({ id: z.number().int().max(-1) }).parse(d), async ({ data }) => withStreams(localDetail(data.id)));
 
 export const getDetail = validated((d) => z.object({ kind: z.enum(["movie", "tv"]), id: z.number().int().refine((id) => id !== 0) }).parse(d), async ({ data }): Promise<MediaDetail> => {
+    // The active imported collection uses local IDs. Old remote bookmarks must
+    // not fetch metadata or expose remote recommendations during the outage.
+    if (MAASOKULUTIMBE_ONLY && (data.id > 0 || data.kind !== "movie")) {
+      throw new Error("Movie is temporarily hidden from FreshFlix");
+    }
     if (data.id < 0) {
       if (data.kind !== "movie") {
         const show = findLocalSeries(data.id);
@@ -420,9 +425,6 @@ export const getDetail = validated((d) => z.object({ kind: z.enum(["movie", "tv"
     const r = await tmdb(`/${data.kind}/${data.id}`, { append_to_response: "videos,credits,similar" });
     const base = toCard(r, data.kind);
     if (!base) throw new Error("Movie or series is unavailable");
-    if (MAASOKULUTIMBE_ONLY && (data.kind !== "movie" || (!findLugandaStreams(base.title, base.year).length && !findNonTranslatedStreams(base.title, base.year).length))) {
-      throw new Error("Movie is temporarily hidden from FreshFlix");
-    }
     const vids: any[] = r.videos?.results ?? [];
     const trailer =
       vids.find((v) => v.site === "YouTube" && v.type === "Trailer" && v.official) ??
