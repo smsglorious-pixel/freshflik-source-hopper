@@ -1,6 +1,7 @@
 import rawMovies from "@/data/freshflix/luganda-movies.json";
 import rawNonTranslated from "@/data/freshflix/non-translated-movies.json";
 import importedMovies from "@/data/freshflix/maasokulutimbe-movies.json";
+import { visibleMovieSources } from "./catalog-visibility";
 import { TtlCache } from "./ttl-cache";
 import { metadataImage, type CatalogMetadata } from "./catalog-metadata";
 import {
@@ -22,13 +23,13 @@ export type VjSummary = {
   count: number;
 };
 
-const movies: LugandaMovie[] = ([...rawMovies, ...importedMovies.translated] as LugandaMovie[]).map((entry) => ({
+const movies: LugandaMovie[] = (visibleMovieSources(rawMovies as LugandaMovie[], importedMovies.translated as LugandaMovie[])).map((entry) => ({
   ...entry, thumbnail: metadataImage(entry.thumbnail, "w500"),
 }));
 
 /** Original-language releases: same shape as translated entries, with no VJ. */
 export type NonTranslatedMovie = Omit<LugandaMovie, "vj"> & { vj?: string };
-const nonTranslated: LugandaMovie[] = ([...rawNonTranslated, ...importedMovies.original] as NonTranslatedMovie[])
+const nonTranslated: LugandaMovie[] = visibleMovieSources(rawNonTranslated as NonTranslatedMovie[], importedMovies.original as NonTranslatedMovie[])
   .filter((entry) => entry && entry.title && entry.href)
   .map((entry) => ({ ...entry, vj: "", thumbnail: metadataImage(entry.thumbnail, "w500") }));
 

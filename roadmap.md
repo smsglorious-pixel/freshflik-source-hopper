@@ -201,3 +201,7 @@
 - [x] Regenerated summaries (5,603 movie cards); all 106 targeted catalog/player tests pass and latest build is OK.
 - [x] Saved Contabo/YouTube-only import and durable verification summary; 110 of 117 non-MP4 files started in Chromium.
 - [ ] Full-suite completion and production verification remain open; known educational Pages-export test predates this import, and actual YouTube playback/physical-device codec support are not confirmed. Continuing verification requires available credits.
+
+# Temporary FreshFlix provider outage
+- [ ] Hide the older catalog across browsing, search, movie/series details and summaries without deleting it; show the imported Maasokulutimbe collection only.
+- [ ] Verify visibility rules, imported movie navigation and catalog totals.
